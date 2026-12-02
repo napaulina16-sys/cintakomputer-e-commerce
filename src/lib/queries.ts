@@ -3,6 +3,8 @@ import type { DataTag, QueryFunction, QueryKey } from "@tanstack/react-query";
 
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
+import { analyticsSchema } from "@/lib/analytics";
+import type { AnalyticsData } from "@/lib/analytics";
 
 export type Product = Tables<"products">;
 export type Order = Tables<"orders">;
@@ -159,5 +161,19 @@ export function profilesQuery(): QueryDef<Array<Profile>> {
       }
       return data;
     },
+  });
+}
+
+export function adminAnalyticsQuery(days: number): QueryDef<AnalyticsData, Array<string | number>> {
+  return queryOptions({
+    queryKey: ["admin-analytics", days],
+    queryFn: async (): Promise<AnalyticsData> => {
+      const { data, error } = await supabase.rpc("admin_analytics", { _days: days });
+      if (error !== null) {
+        throw new Error(error.message);
+      }
+      return analyticsSchema.parse(data);
+    },
+    staleTime: 30_000,
   });
 }

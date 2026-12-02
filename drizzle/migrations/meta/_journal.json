@@ -22,6 +22,27 @@
       "when": 1796231489981,
       "tag": "0002_profile_photos",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796232139920,
+      "tag": "0003_admin_store_analytics",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796232209246,
+      "tag": "0004_save_admin_order_financials",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796232416386,
+      "tag": "0005_nullable_financial_form",
+      "breakpoints": true
     }
   ]
 }

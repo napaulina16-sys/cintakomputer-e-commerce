@@ -1,4 +1,7 @@
 # Toko e-commerce
+- [ ] Analitik Admin: modal privat, snapshot transaksi, status pembayaran dan biaya nyata.
+- [ ] Catat kunjungan harian; diagram pengunjung, keuangan, kategori, pesanan, stok, dan pembayaran.
+- [ ] Uji perhitungan, akses non-admin, serta tampilan analitik HP dan desktop.
 - [x] Jadikan akun project4admin yang terdaftar sebagai Admin utama.
 - [x] Tambahkan unggah foto profil permanen dan tombol lihat kata sandi login; uji keduanya.
 - [x] Pembaruan desain cerah dan dinamis untuk beranda, katalog, produk, autentikasi, dan navigasi.

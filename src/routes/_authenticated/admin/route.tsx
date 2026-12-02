@@ -1,5 +1,5 @@
 import { createFileRoute, Link, Outlet, redirect } from "@tanstack/react-router";
-import { LayoutDashboard, Package, ReceiptText, Sparkles } from "lucide-react";
+import { ChartNoAxesCombined, LayoutDashboard, Package, ReceiptText, Sparkles } from "lucide-react";
 
 import { checkIsAdmin } from "@/hooks/use-auth";
 
@@ -34,6 +34,9 @@ function AdminLayout() {
         </Link>
         <Link to="/admin/produk" className={tab} activeProps={{ className: active }}>
           <Package className="h-4 w-4" /> Produk
+        </Link>
+        <Link to="/admin/analitik" className={tab} activeProps={{ className: active }}>
+          <ChartNoAxesCombined className="h-4 w-4" /> Analitik
         </Link>
         <Link to="/admin/pesanan" className={tab} activeProps={{ className: active }}>
           <ReceiptText className="h-4 w-4" /> Pesanan

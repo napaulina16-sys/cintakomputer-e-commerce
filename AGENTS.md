@@ -60,3 +60,5 @@ them unused.
 - Store a product name and price snapshot on order items so historical invoices survive product edits or deletion.
 - Keep signed-in password changes protected by the current password; do not use recovery-session rules on the profile form.
 - Store profile photos in an owner-scoped private Storage bucket and persist only their paths on profiles; short-lived signed URLs keep photos private and uploads replace files without overwriting others.
+- Keep capital and payment/cost records in admin-only financial tables, snapshot item capital/category through checkout triggers, and treat missing capital/expenses as unknown rather than zero; public commerce rows must never contain sensitive costs.
+- Aggregate admin analytics through a role-checked security-invoker RPC with RLS; count visits as deduplicated half-hour browser sessions without IP/email, excluding Admin traffic in the UI.

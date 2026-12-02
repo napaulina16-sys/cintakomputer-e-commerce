@@ -54,6 +54,69 @@ export type Database = {
           },
         ]
       }
+      order_financials: {
+        Row: {
+          actual_shipping: number | null
+          order_id: string
+          other_costs: number | null
+          payment_status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          actual_shipping?: number | null
+          order_id: string
+          other_costs?: number | null
+          payment_status?: string
+          updated_at?: string
+        }
+        Update: {
+          actual_shipping?: number | null
+          order_id?: string
+          other_costs?: number | null
+          payment_status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_financials_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: true
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      order_item_financials: {
+        Row: {
+          category_snapshot: string
+          order_item_id: string
+          unit_cost: number | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          category_snapshot: string
+          order_item_id: string
+          unit_cost?: number | null
+          updated_at?: string
+        }
+        Update: {
+          category_snapshot?: string
+          order_item_id?: string
+          unit_cost?: number | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_item_financials_order_item_id_fkey"
+            columns: ["order_item_id"]
+            isOneToOne: true
+            referencedRelation: "order_items"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       order_items: {
         Row: {
           id: string
@@ -169,6 +232,33 @@ export type Database = {
           },
         ]
       }
+      product_financials: {
+        Row: {
+          product_id: string
+          unit_cost: number | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          product_id: string
+          unit_cost?: number | null
+          updated_at?: string
+        }
+        Update: {
+          product_id?: string
+          unit_cost?: number | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_financials_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: true
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       products: {
         Row: {
           category: string
@@ -274,6 +364,34 @@ export type Database = {
         }
         Relationships: []
       }
+      store_visits: {
+        Row: {
+          id: string
+          slot: number
+          user_id: string | null
+          visit_day: string
+          visited_at: string
+          visitor_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          slot?: number
+          user_id?: string | null
+          visit_day?: string
+          visited_at?: string
+          visitor_id: string
+        }
+        Update: {
+          id?: string
+          slot?: number
+          user_id?: string | null
+          visit_day?: string
+          visited_at?: string
+          visitor_id?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string
@@ -298,6 +416,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_analytics: { Args: { _days: number }; Returns: Json }
       cancel_my_order: { Args: { _order_id: string }; Returns: undefined }
       check_promo: {
         Args: { _code: string; _courier: string; _subtotal: number }
@@ -321,6 +440,21 @@ export type Database = {
           _recipient_name: string
         }
         Returns: Json
+      }
+      record_store_visit: { Args: { _visitor_id: string }; Returns: undefined }
+      save_order_financial_record: {
+        Args: { _order_id: string; _values: Json }
+        Returns: undefined
+      }
+      save_order_financials: {
+        Args: {
+          _actual_shipping: number
+          _items: Json
+          _order_id: string
+          _other_costs: number
+          _payment_status: string
+        }
+        Returns: undefined
       }
       shipping_cost_for: { Args: { _courier: string }; Returns: number }
     }

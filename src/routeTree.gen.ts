@@ -19,6 +19,7 @@ import { Route as AuthenticatedProfilRouteImport } from './routes/_authenticated
 import { Route as ProdukIndexRouteImport } from './routes/produk.index'
 import { Route as ProdukIdRouteImport } from './routes/produk.$id'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
+import { Route as AuthenticatedAdminAnalitikRouteImport } from './routes/_authenticated/admin/analitik'
 import { Route as AuthenticatedAdminPesananRouteImport } from './routes/_authenticated/admin/pesanan'
 import { Route as AuthenticatedAdminProdukRouteImport } from './routes/_authenticated/admin/produk'
 import { Route as AuthenticatedPesananIndexRouteImport } from './routes/_authenticated/pesanan.index'
@@ -73,6 +74,12 @@ const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedAdminRouteRoute,
 } as any)
+const AuthenticatedAdminAnalitikRoute =
+  AuthenticatedAdminAnalitikRouteImport.update({
+    id: '/analitik',
+    path: '/analitik',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
 const AuthenticatedAdminPesananRoute =
   AuthenticatedAdminPesananRouteImport.update({
     id: '/pesanan',
@@ -106,6 +113,7 @@ export interface FileRoutesByFullPath {
   '/profil': typeof AuthenticatedProfilRoute
   '/produk/$id': typeof ProdukIdRoute
   '/produk/': typeof ProdukIndexRoute
+  '/admin/analitik': typeof AuthenticatedAdminAnalitikRoute
   '/admin/pesanan': typeof AuthenticatedAdminPesananRoute
   '/admin/produk': typeof AuthenticatedAdminProdukRoute
   '/pesanan/$id': typeof AuthenticatedPesananIdRoute
@@ -120,6 +128,7 @@ export interface FileRoutesByTo {
   '/profil': typeof AuthenticatedProfilRoute
   '/produk/$id': typeof ProdukIdRoute
   '/produk': typeof ProdukIndexRoute
+  '/admin/analitik': typeof AuthenticatedAdminAnalitikRoute
   '/admin/pesanan': typeof AuthenticatedAdminPesananRoute
   '/admin/produk': typeof AuthenticatedAdminProdukRoute
   '/pesanan/$id': typeof AuthenticatedPesananIdRoute
@@ -137,6 +146,7 @@ export interface FileRoutesById {
   '/_authenticated/profil': typeof AuthenticatedProfilRoute
   '/produk/$id': typeof ProdukIdRoute
   '/produk/': typeof ProdukIndexRoute
+  '/_authenticated/admin/analitik': typeof AuthenticatedAdminAnalitikRoute
   '/_authenticated/admin/pesanan': typeof AuthenticatedAdminPesananRoute
   '/_authenticated/admin/produk': typeof AuthenticatedAdminProdukRoute
   '/_authenticated/pesanan/$id': typeof AuthenticatedPesananIdRoute
@@ -154,6 +164,7 @@ export interface FileRouteTypes {
     | '/profil'
     | '/produk/$id'
     | '/produk/'
+    | '/admin/analitik'
     | '/admin/pesanan'
     | '/admin/produk'
     | '/pesanan/$id'
@@ -168,6 +179,7 @@ export interface FileRouteTypes {
     | '/profil'
     | '/produk/$id'
     | '/produk'
+    | '/admin/analitik'
     | '/admin/pesanan'
     | '/admin/produk'
     | '/pesanan/$id'
@@ -184,6 +196,7 @@ export interface FileRouteTypes {
     | '/_authenticated/profil'
     | '/produk/$id'
     | '/produk/'
+    | '/_authenticated/admin/analitik'
     | '/_authenticated/admin/pesanan'
     | '/_authenticated/admin/produk'
     | '/_authenticated/pesanan/$id'
@@ -272,6 +285,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
+    '/_authenticated/admin/analitik': {
+      id: '/_authenticated/admin/analitik'
+      path: '/analitik'
+      fullPath: '/admin/analitik'
+      preLoaderRoute: typeof AuthenticatedAdminAnalitikRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
     '/_authenticated/admin/pesanan': {
       id: '/_authenticated/admin/pesanan'
       path: '/pesanan'
@@ -304,6 +324,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedAdminRouteRouteChildren {
+  AuthenticatedAdminAnalitikRoute: typeof AuthenticatedAdminAnalitikRoute
   AuthenticatedAdminPesananRoute: typeof AuthenticatedAdminPesananRoute
   AuthenticatedAdminProdukRoute: typeof AuthenticatedAdminProdukRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
@@ -311,6 +332,7 @@ interface AuthenticatedAdminRouteRouteChildren {
 
 const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren =
   {
+    AuthenticatedAdminAnalitikRoute: AuthenticatedAdminAnalitikRoute,
     AuthenticatedAdminPesananRoute: AuthenticatedAdminPesananRoute,
     AuthenticatedAdminProdukRoute: AuthenticatedAdminProdukRoute,
     AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
