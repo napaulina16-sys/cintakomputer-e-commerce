@@ -1,7 +1,8 @@
 # Toko e-commerce
-- [ ] Analitik Admin: modal privat, snapshot transaksi, status pembayaran dan biaya nyata.
-- [ ] Catat kunjungan harian; diagram pengunjung, keuangan, kategori, pesanan, stok, dan pembayaran.
-- [ ] Uji perhitungan, akses non-admin, serta tampilan analitik HP dan desktop.
+- [x] Analitik Admin: modal privat, snapshot transaksi, status pembayaran dan biaya nyata.
+- [x] Catat kunjungan harian; diagram pengunjung, keuangan, kategori, pesanan, stok, dan pembayaran.
+- [x] Uji perhitungan, formulir Admin, pencatatan kunjungan, akses logout, serta tampilan analitik HP dan desktop.
+- [ ] Uji akses analitik sebagai pengguna biasa yang masuk — izin membuat akun uji ditolak; definisi RLS khusus Admin diperiksa.
 - [x] Jadikan akun project4admin yang terdaftar sebagai Admin utama.
 - [x] Tambahkan unggah foto profil permanen dan tombol lihat kata sandi login; uji keduanya.
 - [x] Pembaruan desain cerah dan dinamis untuk beranda, katalog, produk, autentikasi, dan navigasi.

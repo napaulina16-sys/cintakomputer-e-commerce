@@ -35,7 +35,7 @@ function AdminLayout() {
         <Link to="/admin/produk" className={tab} activeProps={{ className: active }}>
           <Package className="h-4 w-4" /> Produk
         </Link>
-        <Link to="/admin/analitik" className={tab} activeProps={{ className: active }}>
+        <Link to="/admin/analitik" search={{ days: 30, period: "day" }} className={tab} activeProps={{ className: active }}>
           <ChartNoAxesCombined className="h-4 w-4" /> Analitik
         </Link>
         <Link to="/admin/pesanan" className={tab} activeProps={{ className: active }}>

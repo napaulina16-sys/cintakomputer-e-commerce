@@ -35,7 +35,7 @@ export const Route = createFileRoute("/_authenticated/admin/analitik")({
 
 function AnalyticsError({ error }: ErrorComponentProps): ReactNode {
   const router = useRouter();
-  return <div role="alert" className="space-y-3 py-8"><p>{error.message}</p><Button onClick={() => { void router.invalidate(); }}>Coba Lagi</Button></div>;
+  return <div role="alert" className="space-y-3 py-8"><p>{error instanceof Error ? error.message : "Laporan belum dapat dimuat."}</p><Button onClick={() => { void router.invalidate(); }}>Coba Lagi</Button></div>;
 }
 
 function amount(value: number | null): string {
