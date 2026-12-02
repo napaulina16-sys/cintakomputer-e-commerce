@@ -1,5 +1,5 @@
 import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
-import { Check, Laptop, ShieldCheck, ShoppingBag, Sparkles } from "lucide-react";
+import { Check, Eye, EyeOff, Laptop, ShieldCheck, ShoppingBag, Sparkles } from "lucide-react";
 import { useState } from "react";
 import type { SyntheticEvent } from "react";
 import { toast } from "sonner";
@@ -54,6 +54,7 @@ function AuthPage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [info, setInfo] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
 
   const onLogin = async (e: SyntheticEvent<HTMLFormElement>): Promise<void> => {
     e.preventDefault();
@@ -200,7 +201,12 @@ function AuthPage() {
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="login-password" className="font-semibold">Kata sandi</Label>
-                      <Input id="login-password" name="password" type="password" autoComplete="current-password" placeholder="Masukkan kata sandi" className="h-11" />
+                      <div className="relative">
+                        <Input id="login-password" name="password" type={showPassword ? "text" : "password"} autoComplete="current-password" placeholder="Masukkan kata sandi" className="h-11 pr-12" />
+                        <Button type="button" variant="ghost" size="icon" className="absolute right-1 top-1 h-9 w-9" aria-label={showPassword ? "Sembunyikan kata sandi" : "Lihat kata sandi"} title={showPassword ? "Sembunyikan kata sandi" : "Lihat kata sandi"} aria-pressed={showPassword} onClick={() => { setShowPassword(!showPassword); }}>
+                          {showPassword ? <EyeOff /> : <Eye />}
+                        </Button>
+                      </div>
                     </div>
                     <Button type="submit" className="h-11 w-full font-bold" disabled={busy}>
                       {busy ? "Memproses…" : "Masuk ke Akun"}

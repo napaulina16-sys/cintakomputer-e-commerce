@@ -59,3 +59,4 @@ them unused.
 - New accounts always receive the user role; assign the first admin only through a privileged operation after the owner identifies the account.
 - Store a product name and price snapshot on order items so historical invoices survive product edits or deletion.
 - Keep signed-in password changes protected by the current password; do not use recovery-session rules on the profile form.
+- Store profile photos in an owner-scoped private Storage bucket and persist only their paths on profiles; short-lived signed URLs keep photos private and uploads replace files without overwriting others.

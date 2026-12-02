@@ -126,15 +126,25 @@ export function allOrdersQuery(): QueryDef<Array<OrderWithItems>> {
   });
 }
 
-export function profileQuery(userId: string): QueryDef<Profile | null> {
+export function profileQuery(userId: string): QueryDef<(Profile & { avatar_url: string | null }) | null> {
   return queryOptions({
     queryKey: ["profile", userId],
-    queryFn: async (): Promise<Profile | null> => {
+    queryFn: async (): Promise<(Profile & { avatar_url: string | null }) | null> => {
       const { data, error } = await supabase.from("profiles").select("*").eq("id", userId).maybeSingle();
       if (error !== null) {
         throw new Error(error.message);
       }
-      return data;
+      if (data === null) {
+        return null;
+      }
+      if (data.avatar_path === null) {
+        return { ...data, avatar_url: null };
+      }
+      const photo = await supabase.storage.from("profile-photos").createSignedUrl(data.avatar_path, 3600);
+      if (photo.error !== null) {
+        throw new Error(photo.error.message);
+      }
+      return { ...data, avatar_url: photo.data.signedUrl };
     },
   });
 }

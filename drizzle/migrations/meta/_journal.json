@@ -15,6 +15,13 @@
       "when": 1796224315465,
       "tag": "0001_serialize_checkout",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796231489981,
+      "tag": "0002_profile_photos",
+      "breakpoints": true
     }
   ]
 }

@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { SyntheticEvent } from "react";
 import { toast } from "sonner";
 
+import { ProfilePhoto } from "@/components/shop/ProfilePhoto";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -122,6 +123,7 @@ function ProfilePage() {
           {user?.email} · <span className="font-medium text-foreground">{isAdmin ? "Admin" : "Pelanggan"}</span>
         </p>
       </div>
+      <ProfilePhoto userId={userId} path={profile?.avatar_path ?? null} url={profile?.avatar_url ?? null} />
       <form onSubmit={onSubmit} noValidate className="space-y-4 rounded-xl border bg-card p-5">
         <h2 className="text-lg font-semibold">Data diri</h2>
         <div className="space-y-1.5">
