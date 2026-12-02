@@ -38,7 +38,7 @@ export function SiteHeader(): ReactNode {
     <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur-xl">
       <div className="bg-primary px-4 py-2 text-center text-[11px] font-bold tracking-wide text-primary-foreground sm:text-xs">
         <span className="inline-flex items-center gap-1.5">
-          <Sparkles className="h-3.5 w-3.5 text-accent" /> Produk original, garansi resmi, dan pengiriman ke seluruh Indonesia
+          <Sparkles className="h-3.5 w-3.5 text-accent" /> Produk original dan bergaransi resmi
         </span>
       </div>
       <div className="mx-auto flex h-[72px] max-w-7xl items-center gap-3 px-4 sm:px-6">
