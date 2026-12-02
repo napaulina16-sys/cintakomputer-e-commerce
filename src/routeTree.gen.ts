@@ -10,33 +10,194 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AksesDitolakRouteImport } from './routes/akses-ditolak'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
+import { Route as AuthenticatedKeranjangRouteImport } from './routes/_authenticated/keranjang'
+import { Route as AuthenticatedProfilRouteImport } from './routes/_authenticated/profil'
+import { Route as ProdukIndexRouteImport } from './routes/produk.index'
+import { Route as ProdukIdRouteImport } from './routes/produk.$id'
+import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
+import { Route as AuthenticatedAdminPesananRouteImport } from './routes/_authenticated/admin/pesanan'
+import { Route as AuthenticatedAdminProdukRouteImport } from './routes/_authenticated/admin/produk'
+import { Route as AuthenticatedPesananIndexRouteImport } from './routes/_authenticated/pesanan.index'
+import { Route as AuthenticatedPesananIdRouteImport } from './routes/_authenticated/pesanan.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AksesDitolakRoute = AksesDitolakRouteImport.update({
+  id: '/akses-ditolak',
+  path: '/akses-ditolak',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminRouteRoute = AuthenticatedAdminRouteRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedKeranjangRoute = AuthenticatedKeranjangRouteImport.update({
+  id: '/keranjang',
+  path: '/keranjang',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedProfilRoute = AuthenticatedProfilRouteImport.update({
+  id: '/profil',
+  path: '/profil',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const ProdukIndexRoute = ProdukIndexRouteImport.update({
+  id: '/produk/',
+  path: '/produk/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProdukIdRoute = ProdukIdRouteImport.update({
+  id: '/produk/$id',
+  path: '/produk/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticatedAdminRouteRoute,
+} as any)
+const AuthenticatedAdminPesananRoute =
+  AuthenticatedAdminPesananRouteImport.update({
+    id: '/pesanan',
+    path: '/pesanan',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminProdukRoute =
+  AuthenticatedAdminProdukRouteImport.update({
+    id: '/produk',
+    path: '/produk',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedPesananIndexRoute =
+  AuthenticatedPesananIndexRouteImport.update({
+    id: '/pesanan/',
+    path: '/pesanan/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedPesananIdRoute = AuthenticatedPesananIdRouteImport.update({
+  id: '/pesanan/$id',
+  path: '/pesanan/$id',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/akses-ditolak': typeof AksesDitolakRoute
+  '/auth': typeof AuthRoute
+  '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
+  '/keranjang': typeof AuthenticatedKeranjangRoute
+  '/profil': typeof AuthenticatedProfilRoute
+  '/produk/$id': typeof ProdukIdRoute
+  '/produk/': typeof ProdukIndexRoute
+  '/admin/pesanan': typeof AuthenticatedAdminPesananRoute
+  '/admin/produk': typeof AuthenticatedAdminProdukRoute
+  '/pesanan/$id': typeof AuthenticatedPesananIdRoute
+  '/admin/': typeof AuthenticatedAdminIndexRoute
+  '/pesanan/': typeof AuthenticatedPesananIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/akses-ditolak': typeof AksesDitolakRoute
+  '/auth': typeof AuthRoute
+  '/keranjang': typeof AuthenticatedKeranjangRoute
+  '/profil': typeof AuthenticatedProfilRoute
+  '/produk/$id': typeof ProdukIdRoute
+  '/produk': typeof ProdukIndexRoute
+  '/admin/pesanan': typeof AuthenticatedAdminPesananRoute
+  '/admin/produk': typeof AuthenticatedAdminProdukRoute
+  '/pesanan/$id': typeof AuthenticatedPesananIdRoute
+  '/admin': typeof AuthenticatedAdminIndexRoute
+  '/pesanan': typeof AuthenticatedPesananIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/akses-ditolak': typeof AksesDitolakRoute
+  '/auth': typeof AuthRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
+  '/_authenticated/keranjang': typeof AuthenticatedKeranjangRoute
+  '/_authenticated/profil': typeof AuthenticatedProfilRoute
+  '/produk/$id': typeof ProdukIdRoute
+  '/produk/': typeof ProdukIndexRoute
+  '/_authenticated/admin/pesanan': typeof AuthenticatedAdminPesananRoute
+  '/_authenticated/admin/produk': typeof AuthenticatedAdminProdukRoute
+  '/_authenticated/pesanan/$id': typeof AuthenticatedPesananIdRoute
+  '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
+  '/_authenticated/pesanan/': typeof AuthenticatedPesananIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/akses-ditolak'
+    | '/auth'
+    | '/admin'
+    | '/keranjang'
+    | '/profil'
+    | '/produk/$id'
+    | '/produk/'
+    | '/admin/pesanan'
+    | '/admin/produk'
+    | '/pesanan/$id'
+    | '/admin/'
+    | '/pesanan/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/akses-ditolak'
+    | '/auth'
+    | '/keranjang'
+    | '/profil'
+    | '/produk/$id'
+    | '/produk'
+    | '/admin/pesanan'
+    | '/admin/produk'
+    | '/pesanan/$id'
+    | '/admin'
+    | '/pesanan'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/akses-ditolak'
+    | '/auth'
+    | '/_authenticated/admin'
+    | '/_authenticated/keranjang'
+    | '/_authenticated/profil'
+    | '/produk/$id'
+    | '/produk/'
+    | '/_authenticated/admin/pesanan'
+    | '/_authenticated/admin/produk'
+    | '/_authenticated/pesanan/$id'
+    | '/_authenticated/admin/'
+    | '/_authenticated/pesanan/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AksesDitolakRoute: typeof AksesDitolakRoute
+  AuthRoute: typeof AuthRoute
+  ProdukIdRoute: typeof ProdukIdRoute
+  ProdukIndexRoute: typeof ProdukIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +209,144 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/akses-ditolak': {
+      id: '/akses-ditolak'
+      path: '/akses-ditolak'
+      fullPath: '/akses-ditolak'
+      preLoaderRoute: typeof AksesDitolakRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/keranjang': {
+      id: '/_authenticated/keranjang'
+      path: '/keranjang'
+      fullPath: '/keranjang'
+      preLoaderRoute: typeof AuthenticatedKeranjangRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/profil': {
+      id: '/_authenticated/profil'
+      path: '/profil'
+      fullPath: '/profil'
+      preLoaderRoute: typeof AuthenticatedProfilRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/produk/': {
+      id: '/produk/'
+      path: '/produk'
+      fullPath: '/produk/'
+      preLoaderRoute: typeof ProdukIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/produk/$id': {
+      id: '/produk/$id'
+      path: '/produk/$id'
+      fullPath: '/produk/$id'
+      preLoaderRoute: typeof ProdukIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin/': {
+      id: '/_authenticated/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/pesanan': {
+      id: '/_authenticated/admin/pesanan'
+      path: '/pesanan'
+      fullPath: '/admin/pesanan'
+      preLoaderRoute: typeof AuthenticatedAdminPesananRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/produk': {
+      id: '/_authenticated/admin/produk'
+      path: '/produk'
+      fullPath: '/admin/produk'
+      preLoaderRoute: typeof AuthenticatedAdminProdukRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/pesanan/': {
+      id: '/_authenticated/pesanan/'
+      path: '/pesanan'
+      fullPath: '/pesanan/'
+      preLoaderRoute: typeof AuthenticatedPesananIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/pesanan/$id': {
+      id: '/_authenticated/pesanan/$id'
+      path: '/pesanan/$id'
+      fullPath: '/pesanan/$id'
+      preLoaderRoute: typeof AuthenticatedPesananIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedAdminRouteRouteChildren {
+  AuthenticatedAdminPesananRoute: typeof AuthenticatedAdminPesananRoute
+  AuthenticatedAdminProdukRoute: typeof AuthenticatedAdminProdukRoute
+  AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
+}
+
+const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren =
+  {
+    AuthenticatedAdminPesananRoute: AuthenticatedAdminPesananRoute,
+    AuthenticatedAdminProdukRoute: AuthenticatedAdminProdukRoute,
+    AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
+  }
+
+const AuthenticatedAdminRouteRouteWithChildren =
+  AuthenticatedAdminRouteRoute._addFileChildren(
+    AuthenticatedAdminRouteRouteChildren,
+  )
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRouteRoute: typeof AuthenticatedAdminRouteRouteWithChildren
+  AuthenticatedKeranjangRoute: typeof AuthenticatedKeranjangRoute
+  AuthenticatedProfilRoute: typeof AuthenticatedProfilRoute
+  AuthenticatedPesananIdRoute: typeof AuthenticatedPesananIdRoute
+  AuthenticatedPesananIndexRoute: typeof AuthenticatedPesananIndexRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRouteRoute: AuthenticatedAdminRouteRouteWithChildren,
+  AuthenticatedKeranjangRoute: AuthenticatedKeranjangRoute,
+  AuthenticatedProfilRoute: AuthenticatedProfilRoute,
+  AuthenticatedPesananIdRoute: AuthenticatedPesananIdRoute,
+  AuthenticatedPesananIndexRoute: AuthenticatedPesananIndexRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AksesDitolakRoute: AksesDitolakRoute,
+  AuthRoute: AuthRoute,
+  ProdukIdRoute: ProdukIdRoute,
+  ProdukIndexRoute: ProdukIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
