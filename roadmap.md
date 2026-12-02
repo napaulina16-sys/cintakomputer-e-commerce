@@ -1,4 +1,5 @@
 # Toko e-commerce
+- [x] Pembaruan desain cerah dan dinamis untuk beranda, katalog, produk, autentikasi, dan navigasi.
 - [x] Database permanen, profil, peran terpisah, RLS dan produk contoh.
 - [x] Katalog, filter, detail produk, login/daftar/logout, keranjang, checkout dan riwayat pesanan.
 - [x] Dashboard admin, CRUD produk, perubahan status pesanan, grafik dan ekspor CSV.

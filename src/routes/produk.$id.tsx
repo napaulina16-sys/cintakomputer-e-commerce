@@ -55,25 +55,26 @@ function ProductDetail() {
   const soldOut = product.stock <= 0;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      <Link to="/produk" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
-        <ArrowLeft className="h-4 w-4" /> Katalog
+    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10">
+      <Link to="/produk" className="inline-flex items-center gap-2 rounded-full border bg-card px-4 py-2 text-sm font-bold text-muted-foreground shadow-sm transition hover:border-primary/30 hover:text-primary">
+        <ArrowLeft className="h-4 w-4" /> Kembali ke Katalog
       </Link>
-      <div className="mt-4 grid gap-8 md:grid-cols-2">
-        <div className="overflow-hidden rounded-2xl border bg-card">
-          <ProductImage product={product} className="aspect-square h-full w-full" />
+      <div className="mt-6 grid items-start gap-8 md:grid-cols-2 lg:gap-12">
+        <div className="overflow-hidden rounded-[2rem] border bg-card p-2 shadow-soft">
+          <ProductImage product={product} className="aspect-square h-full w-full rounded-[1.5rem]" />
         </div>
-        <div>
-          <p className="text-sm font-medium text-accent">{product.category}</p>
-          <h1 className="mt-1 text-3xl font-bold">{product.name}</h1>
-          <p className="mt-4 font-display text-3xl font-bold">{formatRupiah(product.price)}</p>
-          <p className={`mt-2 text-sm ${soldOut ? "text-destructive" : "text-success"}`}>
+        <div className="rounded-[2rem] border bg-card p-6 shadow-soft sm:p-8">
+          <p className="inline-flex rounded-full bg-secondary px-3 py-1.5 text-xs font-extrabold text-primary">{product.category}</p>
+          <h1 className="mt-4 text-3xl font-bold leading-tight sm:text-4xl">{product.name}</h1>
+          <p className="mt-5 font-display text-3xl font-bold text-primary">{formatRupiah(product.price)}</p>
+          <p className={`mt-3 inline-flex rounded-full px-3 py-1.5 text-sm font-bold ${soldOut ? "bg-destructive/10 text-destructive" : "bg-success/10 text-success"}`}>
             {soldOut ? "Stok habis" : `Tersedia — stok ${product.stock}`}
           </p>
-          <p className="mt-6 whitespace-pre-line leading-relaxed text-muted-foreground">{product.description}</p>
+          <div className="my-6 h-px bg-border" />
+          <p className="whitespace-pre-line leading-7 text-muted-foreground">{product.description}</p>
           {!soldOut && (
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <div className="flex items-center rounded-lg border">
+              <div className="flex items-center rounded-xl border bg-background shadow-sm">
                 <Button
                   variant="ghost"
                   size="icon"
@@ -100,6 +101,7 @@ function ProductDetail() {
               </div>
               <Button
                 size="lg"
+                className="h-12 rounded-xl px-6 font-bold"
                 disabled={addToCart.isPending}
                 onClick={() => {
                   addToCart.mutate({ product, quantity: qty });

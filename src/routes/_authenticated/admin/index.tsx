@@ -90,7 +90,7 @@ function AdminSummary() {
       </div>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {stats.map((s) => (
-          <div key={s.label} className="rounded-xl border bg-card p-4">
+          <div key={s.label} className="rounded-2xl border bg-card p-5 shadow-soft">
             <s.icon className="h-5 w-5 text-accent" />
             <p className="mt-3 text-sm text-muted-foreground">{s.label}</p>
             <p className="font-display text-xl font-bold sm:text-2xl">{s.value}</p>
@@ -98,7 +98,7 @@ function AdminSummary() {
         ))}
       </div>
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="rounded-xl border bg-card p-4">
+        <div className="rounded-2xl border bg-card p-5 shadow-soft">
           <p className="font-medium">Penjualan 7 hari terakhir</p>
           <div className="mt-4 h-64">
             <ResponsiveContainer width="100%" height="100%">
@@ -112,7 +112,7 @@ function AdminSummary() {
             </ResponsiveContainer>
           </div>
         </div>
-        <div className="rounded-xl border bg-card p-4">
+        <div className="rounded-2xl border bg-card p-5 shadow-soft">
           <p className="font-medium">Pesanan per status</p>
           <div className="mt-4 h-64">
             <ResponsiveContainer width="100%" height="100%">
@@ -128,7 +128,7 @@ function AdminSummary() {
         </div>
       </div>
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="rounded-xl border bg-card p-4">
+        <div className="rounded-2xl border bg-card p-5 shadow-soft">
           <p className="font-medium">Pesanan terbaru</p>
           <ul className="mt-3 divide-y text-sm">
             {orders.slice(0, 5).map((o) => (
@@ -143,7 +143,7 @@ function AdminSummary() {
             {orders.length === 0 && <li className="py-2 text-muted-foreground">Belum ada pesanan.</li>}
           </ul>
         </div>
-        <div className="rounded-xl border bg-card p-4">
+        <div className="rounded-2xl border bg-card p-5 shadow-soft">
           <p className="flex items-center gap-2 font-medium">
             <AlertTriangle className="h-4 w-4 text-warning-foreground" /> Stok menipis (≤ 5)
           </p>

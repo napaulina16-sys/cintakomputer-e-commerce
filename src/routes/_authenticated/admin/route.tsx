@@ -1,5 +1,5 @@
 import { createFileRoute, Link, Outlet, redirect } from "@tanstack/react-router";
-import { LayoutDashboard, Package, ReceiptText } from "lucide-react";
+import { LayoutDashboard, Package, ReceiptText, Sparkles } from "lucide-react";
 
 import { checkIsAdmin } from "@/hooks/use-auth";
 
@@ -16,12 +16,19 @@ export const Route = createFileRoute("/_authenticated/admin")({
 });
 
 function AdminLayout() {
-  const tab = "inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground";
-  const active = "bg-primary text-primary-foreground hover:text-primary-foreground";
+  const tab = "inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-muted-foreground transition hover:bg-secondary hover:text-primary";
+  const active = "bg-primary text-primary-foreground shadow-sm hover:bg-primary hover:text-primary-foreground";
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-      <h1 className="text-3xl font-bold">Dashboard Admin</h1>
-      <nav className="mt-4 flex flex-wrap gap-2 border-b pb-3">
+    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
+      <div className="bg-hero relative isolate overflow-hidden rounded-[2rem] p-6 text-primary-foreground shadow-soft sm:p-8">
+        <div className="bg-dots absolute inset-0 -z-10 opacity-35" />
+        <p className="inline-flex items-center gap-2 rounded-full bg-primary-foreground/10 px-3 py-1.5 text-xs font-bold">
+          <Sparkles className="h-4 w-4 text-accent" /> Pusat Kendali
+        </p>
+        <h1 className="mt-3 text-3xl font-bold sm:text-4xl">Dashboard Admin</h1>
+        <p className="mt-2 text-sm text-primary-foreground/75">Pantau pesanan, produk, dan performa toko dalam satu tempat.</p>
+      </div>
+      <nav className="mt-5 flex flex-wrap gap-2 rounded-2xl border bg-card p-2 shadow-soft" aria-label="Menu admin">
         <Link to="/admin" className={tab} activeProps={{ className: active }} activeOptions={{ exact: true }}>
           <LayoutDashboard className="h-4 w-4" /> Ringkasan
         </Link>
