@@ -7,7 +7,7 @@ import { StatusBadge } from "@/components/shop/StatusBadge";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { orderQuery } from "@/lib/queries";
-import { ORDER_STATUSES, courierLabel, errorMessage, formatDate, formatRupiah, paymentLabel, PAYMENT_METHODS } from "@/lib/shop";
+import { ORDER_STATUSES, courierLabel, errorMessage, formatDate, formatRupiah, paymentLabel } from "@/lib/shop";
 
 export const Route = createFileRoute("/_authenticated/pesanan/$id")({
   loader: async ({ context, params }) => {
@@ -16,7 +16,15 @@ export const Route = createFileRoute("/_authenticated/pesanan/$id")({
       throw notFound();
     }
   },
-  head: () => ({ meta: [{ title: "Detail Pesanan — CINTA COMPUTER" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [
+    { title: "Detail Pesanan — CINTA COMPUTER" },
+    { name: "description", content: "Rincian invoice, pengiriman, dan status pesanan CINTA COMPUTER." },
+    { property: "og:title", content: "Detail Pesanan — CINTA COMPUTER" },
+    { property: "og:description", content: "Rincian invoice, pengiriman, dan status pesanan CINTA COMPUTER." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex" },
+  ] }),
   notFoundComponent: () => (
     <div className="p-10 text-center">
       <p>Pesanan tidak ditemukan.</p>
@@ -54,7 +62,9 @@ function OrderDetail() {
     return null;
   }
   const stepIndex = steps.findIndex((s) => s.value === order.status);
-  const hint = PAYMENT_METHODS.find((m) => m.value === order.payment_method)?.hint ?? "";
+  const hint = order.payment_method === "cod"
+    ? "Siapkan pembayaran saat barang diterima."
+    : "Instruksi pembayaran belum disiapkan toko. Jangan mengirim pembayaran sebelum instruksi resmi tersedia.";
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6">

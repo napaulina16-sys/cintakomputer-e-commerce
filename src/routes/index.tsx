@@ -6,6 +6,7 @@ import { ProductCard } from "@/components/shop/ProductCard";
 import { Button } from "@/components/ui/button";
 import { productsQuery } from "@/lib/queries";
 import { CATEGORIES } from "@/lib/shop";
+import computerPhoto from "@/assets/computer-5.jpg.asset.json";
 
 const featured = productsQuery({ q: "", category: "", sort: "" });
 
@@ -29,14 +30,16 @@ function Index() {
 
   return (
     <>
-      <section className="bg-hero text-primary-foreground">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-[1.2fr_1fr] md:py-24">
-          <div>
+      <section className="relative isolate overflow-hidden bg-primary text-primary-foreground">
+        <img src={computerPhoto.url} alt="Komputer gaming dengan kipas pendingin RGB" fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+        <div className="absolute inset-0 -z-10 bg-primary/75" />
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16">
+          <div className="max-w-xl">
             <p className="inline-flex rounded-full border border-primary-foreground/20 px-3 py-1 text-xs uppercase tracking-widest text-primary-foreground/80">
               Toko komputer terpercaya
             </p>
             <h1 className="mt-5 text-4xl font-bold leading-tight sm:text-5xl md:text-6xl">
-              Rakit mimpi digitalmu, <span className="text-accent">mulai hari ini.</span>
+              CINTA <span className="text-accent">COMPUTER</span>
             </h1>
             <p className="mt-5 max-w-lg text-primary-foreground/75">
               Laptop, PC rakitan, komponen, hingga aksesoris — stok real-time, harga jelas, dan pengiriman cepat ke
@@ -58,14 +61,7 @@ function Index() {
               </Button>
             </div>
           </div>
-          <div className="hidden overflow-hidden rounded-2xl border border-primary-foreground/10 md:block">
-            <img
-              src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=1000&q=80"
-              alt="PC gaming dengan lampu RGB"
-              fetchPriority="high"
-              className="h-full w-full object-cover"
-            />
-          </div>
+
         </div>
       </section>
 

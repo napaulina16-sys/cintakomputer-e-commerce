@@ -8,6 +8,13 @@
       "when": 1796222588826,
       "tag": "0000_ecommerce_core",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796224315465,
+      "tag": "0001_serialize_checkout",
+      "breakpoints": true
     }
   ]
 }

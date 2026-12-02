@@ -46,7 +46,7 @@ export function ProductCard({ product }: { product: Product }): ReactNode {
           }}
         >
           <ShoppingCart className="h-4 w-4" />
-          {soldOut ? "Habis" : "Tambah ke Keranjang"}
+          {soldOut ? "Habis" : "Tambah"}
         </Button>
       </div>
     </article>

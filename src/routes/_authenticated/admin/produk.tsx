@@ -20,6 +20,15 @@ const allProducts = productsQuery({ q: "", category: "", sort: "" });
 
 export const Route = createFileRoute("/_authenticated/admin/produk")({
   loader: ({ context }) => context.queryClient.ensureQueryData(allProducts),
+  head: () => ({ meta: [
+    { title: "Kelola Produk — CINTA COMPUTER" },
+    { name: "description", content: "Kelola katalog, harga, dan stok produk CINTA COMPUTER." },
+    { property: "og:title", content: "Kelola Produk — CINTA COMPUTER" },
+    { property: "og:description", content: "Kelola katalog, harga, dan stok produk CINTA COMPUTER." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex" },
+  ] }),
   component: AdminProducts,
 });
 

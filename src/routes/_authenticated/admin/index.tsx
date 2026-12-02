@@ -18,6 +18,15 @@ export const Route = createFileRoute("/_authenticated/admin/")({
       context.queryClient.ensureQueryData(profilesQuery()),
     ]);
   },
+  head: () => ({ meta: [
+    { title: "Ringkasan Admin — CINTA COMPUTER" },
+    { name: "description", content: "Ringkasan produk, pengguna, stok, dan penjualan CINTA COMPUTER." },
+    { property: "og:title", content: "Ringkasan Admin — CINTA COMPUTER" },
+    { property: "og:description", content: "Ringkasan produk, pengguna, stok, dan penjualan CINTA COMPUTER." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex" },
+  ] }),
   component: AdminSummary,
 });
 

@@ -23,7 +23,15 @@ export const Route = createFileRoute("/_authenticated/keranjang")({
       context.queryClient.ensureQueryData(profileQuery(context.userId)),
     ]);
   },
-  head: () => ({ meta: [{ title: "Keranjang — CINTA COMPUTER" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [
+    { title: "Keranjang — CINTA COMPUTER" },
+    { name: "description", content: "Periksa keranjang dan buat pesanan di CINTA COMPUTER." },
+    { property: "og:title", content: "Keranjang — CINTA COMPUTER" },
+    { property: "og:description", content: "Periksa keranjang dan buat pesanan di CINTA COMPUTER." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex" },
+  ] }),
   component: CartPage,
 });
 

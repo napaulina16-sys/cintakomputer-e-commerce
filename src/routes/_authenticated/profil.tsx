@@ -15,7 +15,15 @@ import { errorMessage, formText } from "@/lib/shop";
 
 export const Route = createFileRoute("/_authenticated/profil")({
   loader: ({ context }) => context.queryClient.ensureQueryData(profileQuery(context.userId)),
-  head: () => ({ meta: [{ title: "Akun Profil — CINTA COMPUTER" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [
+    { title: "Akun Profil — CINTA COMPUTER" },
+    { name: "description", content: "Kelola data diri dan keamanan akun CINTA COMPUTER." },
+    { property: "og:title", content: "Akun Profil — CINTA COMPUTER" },
+    { property: "og:description", content: "Kelola data diri dan keamanan akun CINTA COMPUTER." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex" },
+  ] }),
   component: ProfilePage,
 });
 
@@ -47,8 +55,8 @@ function ProfilePage() {
   });
 
   const changePassword = useMutation({
-    mutationFn: async (password: string) => {
-      const { error: err } = await supabase.auth.updateUser({ password });
+    mutationFn: async (values: { password: string; current_password: string }) => {
+      const { error: err } = await supabase.auth.updateUser(values);
       if (err !== null) {
         throw new Error(err.message);
       }
@@ -83,9 +91,14 @@ function ProfilePage() {
     e.preventDefault();
     const form = e.currentTarget;
     const fd = new FormData(form);
+    const currentPassword = formText(fd, "current_password");
     const password = formText(fd, "password");
     const confirm = formText(fd, "confirm");
     setPwError("");
+    if (currentPassword === "") {
+      setPwError("Masukkan kata sandi saat ini.");
+      return;
+    }
     if (password.length < 6) {
       setPwError("Kata sandi minimal 6 karakter.");
       return;
@@ -94,7 +107,7 @@ function ProfilePage() {
       setPwError("Konfirmasi kata sandi tidak sama.");
       return;
     }
-    changePassword.mutate(password, {
+    changePassword.mutate({ password, current_password: currentPassword }, {
       onSuccess: () => {
         form.reset();
       },
@@ -134,6 +147,10 @@ function ProfilePage() {
       </form>
       <form onSubmit={onPassword} noValidate className="space-y-4 rounded-xl border bg-card p-5">
         <h2 className="text-lg font-semibold">Ganti kata sandi</h2>
+        <div className="space-y-1.5">
+          <Label htmlFor="current-password">Kata sandi saat ini</Label>
+          <Input id="current-password" name="current_password" type="password" autoComplete="current-password" />
+        </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
             <Label htmlFor="password">Kata sandi baru</Label>

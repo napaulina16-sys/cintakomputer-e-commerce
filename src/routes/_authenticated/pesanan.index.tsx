@@ -8,7 +8,15 @@ import { formatDate, formatRupiah } from "@/lib/shop";
 
 export const Route = createFileRoute("/_authenticated/pesanan/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(myOrdersQuery(context.userId)),
-  head: () => ({ meta: [{ title: "Pesanan Saya — CINTA COMPUTER" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [
+    { title: "Pesanan Saya — CINTA COMPUTER" },
+    { name: "description", content: "Lihat riwayat dan status pesanan Anda di CINTA COMPUTER." },
+    { property: "og:title", content: "Pesanan Saya — CINTA COMPUTER" },
+    { property: "og:description", content: "Lihat riwayat dan status pesanan Anda di CINTA COMPUTER." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex" },
+  ] }),
   component: MyOrders,
 });
 

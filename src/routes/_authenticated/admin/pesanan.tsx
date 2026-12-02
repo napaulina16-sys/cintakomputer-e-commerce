@@ -13,6 +13,15 @@ import { ORDER_STATUSES, courierLabel, errorMessage, formatDate, formatRupiah, p
 
 export const Route = createFileRoute("/_authenticated/admin/pesanan")({
   loader: ({ context }) => context.queryClient.ensureQueryData(allOrdersQuery()),
+  head: () => ({ meta: [
+    { title: "Kelola Pesanan — CINTA COMPUTER" },
+    { name: "description", content: "Kelola pesanan dan pengiriman pelanggan CINTA COMPUTER." },
+    { property: "og:title", content: "Kelola Pesanan — CINTA COMPUTER" },
+    { property: "og:description", content: "Kelola pesanan dan pengiriman pelanggan CINTA COMPUTER." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex" },
+  ] }),
   component: AdminOrders,
 });
 

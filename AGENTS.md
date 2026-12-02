@@ -52,3 +52,10 @@ belong to this project, so change one only when the user asks for a different
 standard. Only Oxlint loads `tools/oxlint/`, `@cloudflare/oxlint-config`,
 `@oxlint/plugins` and `oxlint-tsgolint`, so keep them even when a tool reports
 them unused.
+
+## Store architecture
+- Keep route pages in TanStack's file tree and query definitions in `src/lib/queries.ts` so navigation and cache ownership stay explicit.
+- Persist commerce data in Cloud; use database role policies and transactional RPCs for checkout, never client prices or editable profile fields for authorization.
+- New accounts always receive the user role; assign the first admin only through a privileged operation after the owner identifies the account.
+- Store a product name and price snapshot on order items so historical invoices survive product edits or deletion.
+- Keep signed-in password changes protected by the current password; do not use recovery-session rules on the profile form.
