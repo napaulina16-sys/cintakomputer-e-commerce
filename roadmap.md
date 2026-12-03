@@ -1,4 +1,6 @@
 # Toko e-commerce
+- [x] Berikan peran Admin pada akun terkonfirmasi ujiadmin1234@gmail.com; peran akun lain tetap.
+- [ ] Masukkan data backend ke C_project4 — menunggu identitas/tautan tujuan dari pengguna; data tetap tersimpan di Cloud aplikasi saat ini.
 - [x] Analitik Admin: modal privat, snapshot transaksi, status pembayaran dan biaya nyata.
 - [x] Catat kunjungan harian; diagram pengunjung, keuangan, kategori, pesanan, stok, dan pembayaran.
 - [x] Uji perhitungan, formulir Admin, pencatatan kunjungan, akses logout, serta tampilan analitik HP dan desktop.
